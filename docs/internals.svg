@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1680" width="1400" height="1680" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE',cursive">
+  <defs>
+    <pattern id="ig" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 0 0 0 26" fill="none" stroke="#dcd5c4" stroke-width="0.6"/>
+    </pattern>
+    <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#23201c"/>
+    </marker>
+    <marker id="iar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b03a2e"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1680" fill="#fdfbf4"/>
+  <rect width="1400" height="1680" fill="url(#ig)"/>
+  <path d="M96,0 L96,1680" stroke="#e2b4ae" stroke-width="1.6"/>
+
+  <g transform="rotate(-0.4 700 70)">
+    <rect x="150" y="34" width="1130" height="86" rx="8" fill="#fff" stroke="#23201c" stroke-width="3"/>
+    <rect x="154" y="38" width="1130" height="86" rx="8" fill="none" stroke="#23201c" stroke-width="0.9" opacity="0.3"/>
+  </g>
+  <text x="182" y="76" font-size="32" font-weight="bold" fill="#23201c">TRACEBACK AI &#8212; SCORING, TIERS &amp; TIES</text>
+  <text x="182" y="106" font-size="18" fill="#5f5a52">how a candidate becomes a root cause, and when the system refuses to name one</text>
+  <text x="1130" y="106" font-size="15" fill="#b03a2e">sheet 2 of 2</text>
+
+  <!-- A: WORKED EXAMPLE WALKTHROUGH -->
+  <text x="164" y="166" font-size="21" font-weight="bold" fill="#1f4e79">A &#183; WORKED EXAMPLE &#8212; INC_18 "Revenue dashboard dropped 37%"</text>
+
+  <g transform="rotate(0.2 722 268)">
+    <rect x="164" y="182" width="1116" height="172" rx="8" fill="#fff" stroke="#23201c" stroke-width="2.4"/>
+  </g>
+  <text x="182" y="208" font-size="14.5" fill="#23201c">SYMPTOM&#8194;orders.customer_id not_null test FAILED at 11:00</text>
+  <text x="182" y="234" font-size="14.5" fill="#23201c">UPSTREAM (BFS, 3 levels)&#8194;stg_customers &#183; raw_customers &#183; stg_payments &#183; raw_payments &#183; dim_customer &#183; stg_orders</text>
+  <text x="182" y="260" font-size="14.5" fill="#23201c">CANDIDATES in the 2-hour window, newest first:</text>
+  <rect x="196" y="272" width="530" height="30" rx="4" fill="#fdeceb"/>
+  <text x="208" y="292" font-size="14" fill="#b03a2e">SCHEMA_105&#8194;10:54&#8194;"marketing_opt_in description updated"&#8194;&#8592; NEWEST</text>
+  <rect x="196" y="306" width="530" height="30" rx="4" fill="#eef7f1"/>
+  <text x="208" y="326" font-size="14" fill="#2e6b4f">SCHEMA_104&#8194;10:38&#8194;"customer_id renamed to customer_key"&#8194;&#8592; OLDER</text>
+  <text x="748" y="292" font-size="14" fill="#b03a2e">a "blame the newest change" heuristic picks 105.</text>
+  <text x="748" y="316" font-size="14" fill="#2e6b4f">the evidence ranker picks 104 &#8212; and is right.</text>
+  <text x="748" y="340" font-size="13" fill="#5f5a52">that gap is the entire argument for scoring content over recency.</text>
+
+  <!-- B: SCORING TABLE -->
+  <text x="164" y="404" font-size="21" font-weight="bold" fill="#1f4e79">B &#183; EVIDENCE SCORE &#8212; independent signals, summed (an ordering heuristic, NOT a probability)</text>
+
+  <g transform="rotate(-0.2 470 550)">
+    <rect x="164" y="420" width="612" height="266" rx="8" fill="#fff" stroke="#23201c" stroke-width="2.4"/>
+  </g>
+  <text x="182" y="448" font-size="15" font-weight="bold" fill="#23201c">SIGNAL&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;POINTS</text>
+  <path d="M180,458 L760,458" stroke="#23201c" stroke-width="1.4"/>
+  <text x="182" y="482" font-size="14" fill="#2e6b4f">failed column exactly matches a changed field&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+3.0</text>
+  <text x="182" y="506" font-size="14" fill="#2e6b4f">test family matches the event type&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+2.0</text>
+  <text x="182" y="530" font-size="14" fill="#2e6b4f">same asset / 1 / 2 / 3 levels upstream&#8194;&#8194;&#8194;&#8194;+2.5 / 2.0 / 1.0 / 0.5</text>
+  <text x="182" y="554" font-size="14" fill="#2e6b4f">change within 15 / 60 / 120 minutes&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+2.0 / 1.0 / 0.5</text>
+  <text x="182" y="578" font-size="14" fill="#2e6b4f">the same test PASSED before this change&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+1.5</text>
+  <path d="M180,592 L760,592" stroke="#23201c" stroke-width="1.4"/>
+  <text x="182" y="616" font-size="14" fill="#b03a2e">candidate changes a DIFFERENT named field&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8722;2.0</text>
+  <text x="182" y="640" font-size="14" fill="#b03a2e">description-only / formatting-only change&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8722;2.0</text>
+  <text x="182" y="670" font-size="12.5" fill="#5f5a52">penalties are what let an unrelated-but-recent edit lose to an older, relevant one.</text>
+
+  <g transform="rotate(0.3 1030 550)">
+    <rect x="796" y="420" width="484" height="266" rx="8" fill="#eef7f1" stroke="#2e6b4f" stroke-width="2.4"/>
+  </g>
+  <text x="816" y="448" font-size="16" font-weight="bold" fill="#2e6b4f">SCORED: SCHEMA_104 (the rename)</text>
+  <text x="816" y="476" font-size="13.5" fill="#23201c">exact_field_match&#8194;customer_id&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+3.0</text>
+  <text x="816" y="500" font-size="13.5" fill="#23201c">test_change_type_match&#8194;not_null/schema&#8194;+2.0</text>
+  <text x="816" y="524" font-size="13.5" fill="#23201c">lineage_distance_1&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+2.0</text>
+  <text x="816" y="548" font-size="13.5" fill="#23201c">recent_change&#8194;22 min before&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+1.0</text>
+  <text x="816" y="572" font-size="13.5" fill="#23201c">passed_before_change&#8194;TEST_220&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;+1.5</text>
+  <path d="M814,586 L1264,586" stroke="#2e6b4f" stroke-width="1.6"/>
+  <rect x="814" y="596" width="452" height="38" rx="5" fill="#ffe9a8" stroke="#c9a227" stroke-width="1.8"/>
+  <text x="828" y="622" font-size="16" fill="#23201c">SCORE 9.5&#8194;&#183;&#8194;5 features&#8194;&#183;&#8194;MARGIN 6.0</text>
+  <text x="816" y="658" font-size="14" fill="#2e6b4f">&#8594; tier: STRONG&#8194;&#8594; status: VALIDATED</text>
+  <text x="816" y="678" font-size="12.5" fill="#5f5a52">SCHEMA_105 scored 3.5 (description-only penalty)</text>
+
+  <!-- C: TIERS -->
+  <text x="164" y="740" font-size="21" font-weight="bold" fill="#1f4e79">C &#183; TIERS &#8212; a high score alone is NOT enough. separation from the runner-up is required.</text>
+
+  <g transform="rotate(-0.25 400 826)">
+    <rect x="164" y="756" width="472" height="140" rx="8" fill="#eef7f1" stroke="#2e6b4f" stroke-width="2.6"/>
+  </g>
+  <text x="182" y="784" font-size="17" font-weight="bold" fill="#2e6b4f">STRONG</text>
+  <text x="182" y="810" font-size="13.5" fill="#23201c">score &#8805; 7&#8194;&#8194;AND&#8194;&#8194;&#8805; 3 supporting features</text>
+  <text x="182" y="834" font-size="13.5" fill="#23201c">AND&#8194;&#8194;no contradiction</text>
+  <text x="182" y="858" font-size="13.5" fill="#b03a2e">AND&#8194;&#8194;margin &#8805; 2 over the next candidate</text>
+  <text x="182" y="884" font-size="12.5" fill="#5f5a52">named as the root cause, with evidence chips</text>
+
+  <g transform="rotate(0.3 900 826)">
+    <rect x="656" y="756" width="300" height="140" rx="8" fill="#fff8e1" stroke="#c9a227" stroke-width="2.6"/>
+  </g>
+  <text x="674" y="784" font-size="17" font-weight="bold" fill="#7a5c00">MODERATE</text>
+  <text x="674" y="810" font-size="13.5" fill="#23201c">score &#8805; 5</text>
+  <text x="674" y="834" font-size="13.5" fill="#23201c">&#8805; 2 features</text>
+  <text x="674" y="858" font-size="13.5" fill="#23201c">margin &#8805; 1</text>
+  <text x="674" y="884" font-size="12.5" fill="#5f5a52">shown, but flagged as weaker</text>
+
+  <g transform="rotate(-0.2 1120 826)">
+    <rect x="976" y="756" width="304" height="140" rx="8" fill="#fdeceb" stroke="#b03a2e" stroke-width="2.6"/>
+  </g>
+  <text x="994" y="784" font-size="17" font-weight="bold" fill="#b03a2e">INSUFFICIENT</text>
+  <text x="994" y="810" font-size="13.5" fill="#23201c">anything below those</text>
+  <text x="994" y="834" font-size="13.5" fill="#b03a2e">OR margin &lt; 1 &#8212; even if</text>
+  <text x="994" y="856" font-size="13.5" fill="#b03a2e">BOTH scores are high</text>
+  <text x="994" y="884" font-size="12.5" fill="#5f5a52">no cause named. reason returned.</text>
+
+  <!-- D: THE TIE CASE -->
+  <text x="164" y="948" font-size="21" font-weight="bold" fill="#1f4e79">D &#183; THE TIE &#8212; INC_48 "Payment status values became invalid"</text>
+
+  <g transform="rotate(0.2 722 1054)">
+    <rect x="164" y="964" width="1116" height="180" rx="8" fill="#fff8e1" stroke="#c9a227" stroke-width="2.4"/>
+  </g>
+  <text x="182" y="992" font-size="14.5" fill="#23201c">two upstream changes to the SAME column, 2 minutes apart, both plausible:</text>
+  <rect x="196" y="1004" width="560" height="30" rx="4" fill="#fff"/>
+  <text x="208" y="1024" font-size="14" fill="#23201c">SCHEMA_701&#8194;15:05&#8194;payment_status type changed&#8194;&#8194;&#8194;&#8194;&#8194;score 9.5</text>
+  <rect x="196" y="1038" width="560" height="30" rx="4" fill="#fff"/>
+  <text x="208" y="1058" font-size="14" fill="#23201c">SCHEMA_702&#8194;15:07&#8194;allowed values changed&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;score 9.5</text>
+  <text x="208" y="1092" font-size="15" fill="#b03a2e">MARGIN = 0.0&#8194;&#8594;&#8194;both are STRONG-scoring, neither is separated</text>
+  <text x="208" y="1122" font-size="14.5" fill="#2e6b4f">&#8594; Traceback returns INSUFFICIENT_EVIDENCE and shows both, rather than picking 702 because it is newer.</text>
+  <text x="800" y="1024" font-size="13.5" fill="#5f5a52">a stable sort would have silently</text>
+  <text x="800" y="1046" font-size="13.5" fill="#5f5a52">handed the win to the newest row.</text>
+  <text x="800" y="1074" font-size="13.5" fill="#b03a2e">that is a real bug class: the</text>
+  <text x="800" y="1094" font-size="13.5" fill="#b03a2e">tie-break was implicit and</text>
+  <text x="800" y="1114" font-size="13.5" fill="#b03a2e">nobody would have noticed.</text>
+
+  <!-- E: BENCHMARK -->
+  <text x="164" y="1204" font-size="21" font-weight="bold" fill="#1f4e79">E &#183; MEASURED BENCHMARK &#8212; 6 seeded incidents, hidden ground truth</text>
+
+  <g transform="rotate(-0.2 470 1330)">
+    <rect x="164" y="1220" width="612" height="200" rx="8" fill="#fff" stroke="#23201c" stroke-width="2.4"/>
+  </g>
+  <text x="182" y="1250" font-size="15" font-weight="bold" fill="#23201c">APPROACH&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;CORRECT</text>
+  <path d="M180,1260 L760,1260" stroke="#23201c" stroke-width="1.4"/>
+  <rect x="176" y="1270" width="588" height="34" rx="4" fill="#fdeceb"/>
+  <text x="188" y="1293" font-size="15" fill="#b03a2e">"blame the most recent change"&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;3 / 6</text>
+  <rect x="176" y="1310" width="588" height="34" rx="4" fill="#eef7f1"/>
+  <text x="188" y="1333" font-size="15" fill="#2e6b4f">evidence ranking + tiers + margin&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;6 / 6</text>
+  <text x="182" y="1372" font-size="13" fill="#5f5a52">the 6 expected outcomes include TWO abstentions:</text>
+  <text x="196" y="1394" font-size="13" fill="#5f5a52">INC_42 no related change&#8194;&#183;&#8194;INC_48 ambiguous tie</text>
+  <text x="182" y="1412" font-size="12.5" fill="#23201c">abstaining correctly counts as correct. that is the point.</text>
+
+  <g transform="rotate(0.25 1030 1330)">
+    <rect x="796" y="1220" width="484" height="200" rx="8" fill="#fff" stroke="#23201c" stroke-width="2.4"/>
+  </g>
+  <text x="816" y="1250" font-size="16" font-weight="bold" fill="#1f4e79">BENCHMARK HYGIENE</text>
+  <text x="816" y="1278" font-size="13" fill="#23201c">expected_root_cause_id lives with the fixture,</text>
+  <text x="816" y="1298" font-size="13" fill="#b03a2e">never in any API response, never in the prompt</text>
+  <text x="816" y="1322" font-size="13" fill="#23201c">comparison happens AFTER the run completes</text>
+  <text x="816" y="1346" font-size="13" fill="#23201c">runs with persist=False &#8594; the report writes nothing</text>
+  <text x="816" y="1370" font-size="13" fill="#23201c">a newer, unrelated change is seeded on purpose as</text>
+  <text x="816" y="1390" font-size="13" fill="#23201c">a distractor, so recency alone cannot score well</text>
+  <text x="816" y="1412" font-size="12.5" fill="#5f5a52">asserted by the smoke test, not just documented</text>
+
+  <!-- HONESTY -->
+  <g transform="rotate(-0.2 722 1560)">
+    <rect x="164" y="1450" width="1116" height="170" rx="8" fill="#fdeceb" stroke="#b03a2e" stroke-width="2.6"/>
+  </g>
+  <text x="184" y="1480" font-size="18" font-weight="bold" fill="#b03a2e">SCOPE &amp; LIMITS &#8212; say these before being asked</text>
+  <text x="184" y="1510" font-size="13.5" fill="#23201c">6 incidents and 7 assets is DEMO SCALE. it demonstrates behaviour and reproducibility, not generalization.</text>
+  <text x="184" y="1534" font-size="13.5" fill="#23201c">the fixture and its ground truth are author-written, so the system and the benchmark share assumptions.</text>
+  <text x="184" y="1558" font-size="13.5" fill="#23201c">tier thresholds (7 / 5 / margin 2 / margin 1) are chosen, not calibrated on a held-out development set.</text>
+  <text x="184" y="1582" font-size="13.5" fill="#23201c">"STRONG" means well-separated evidence. it is NOT a calibrated confidence or a probability.</text>
+  <text x="184" y="1606" font-size="13.5" fill="#b03a2e">the workflow is FIXED, not an autonomous agent. no dbt/OpenLineage connector, no auth, no multi-tenancy.</text>
+</svg>
